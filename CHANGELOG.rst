@@ -1,6 +1,11 @@
 CHANGELOG
 =========
 
+4.3.1
+-----
+
+- Update to python 3.12.16 for development and CI; python 3.12 for deployment
+
 4.3.0
 -----
 - [CDH-62] add category label to event and blog pages
@@ -15,7 +20,7 @@ CHANGELOG
 -----
 - Add CoinS metadata to blog post pages for Zotero citation support
 - Improved developer's documentation in Readme
-  
+
 4.1.1
 -----
 - Allow person profile pages to be created where they belong
