@@ -12,7 +12,8 @@ attrdict
 django-fullurl
 django-apptemplates
 wagtailmenus>=3.1
-opencv-python
+# opencv 5 removed cv2.CascadeClassifier, used by wagtail feature detection
+opencv-python<5
 bleach
 wagtail-autocomplete
 wagtailcodeblock
