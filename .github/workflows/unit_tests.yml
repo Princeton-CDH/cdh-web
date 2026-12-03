@@ -22,7 +22,7 @@ jobs:
     # https://docs.github.com/en/free-pro-team@latest/actions/guides/about-service-containers
     services:
       postgres:
-        image: postgres:12
+        image: postgres:16
         env:
           POSTGRES_DB: ${{ env.DB_NAME }}
           POSTGRES_USER: ${{ env.DB_USER }}
@@ -31,18 +31,18 @@ jobs:
           - 5432:5432
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Python version to use is stored in the .python-version file, which is the
       # convention for pyenv (https://github.com/pyenv/pyenv)
       # setup-python automatically picks up version from .python-version
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
 
       # We base the python cache on the hash of all requirements files, so that
       # if any change, the cache is invalidated.
       - name: Cache pip
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/pip
           key: pip-${{ hashFiles('requirements/*.txt') }}
@@ -60,7 +60,7 @@ jobs:
         run: pytest --cov=./ --cov-config=.coveragerc --cov-report=xml
 
       - name: Upload test coverage to Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
 
       # Set the color of the slack message used in the next step based on the
       # status of the build: "warning" for failure and "good" for success
@@ -74,7 +74,7 @@ jobs:
       # at the organization level and available to all repositories. Only run on
       # scheduled builds & pushes, since PRs automatically report to Slack.
       - name: Report status to Slack
-        uses: rtCamp/action-slack-notify@master
+        uses: rtCamp/action-slack-notify@v2.4.1
         if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'push') }}
         continue-on-error: true
         env:
